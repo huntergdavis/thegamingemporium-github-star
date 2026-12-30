@@ -1,0 +1,14 @@
+[Unit]
+Description=Star GitHub repos linked from The Gaming Emporium Recent Additions
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/thegamingemporium-github-star
+Environment=HOME=%h
+Environment=PATH=%h/.local/bin:%h/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
+ExecStart=%h/thegamingemporium-github-star/scripts/run-daily.sh
+TimeoutStartSec=1800
+Nice=10
+IOSchedulingClass=idle

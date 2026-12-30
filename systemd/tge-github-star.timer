@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily The Gaming Emporium GitHub star sync
+[Timer]
+OnCalendar=*-*-* 06:30:00
+Persistent=true
+RandomizedDelaySec=15m
+AccuracySec=1m
+Unit=tge-github-star.service
+
+[Install]
+WantedBy=timers.target
