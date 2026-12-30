@@ -537,7 +537,7 @@ def run(args: argparse.Namespace) -> int:
 
     gh: GitHubClient | None = None
     existing_stars: dict[str, str] = {}
-    if not args.no_gh:
+    if not args.no_gh and to_process:
         gh_bin = find_gh_bin(args.gh_bin)
         gh = GitHubClient(gh_bin)
         existing_stars = gh.get_starred()
